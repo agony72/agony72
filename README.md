@@ -8,12 +8,12 @@
 
 <br><br>
 
-<table width="100%">
+<table>
   <tr>
-    <td align="center" width="25%"><b>backend</b><br><sub>django · drf · celery</sub></td>
-    <td align="center" width="25%"><b>security</b><br><sub>hardening · 2fa · audits</sub></td>
-    <td align="center" width="25%"><b>frontend</b><br><sub>react · typescript</sub></td>
-    <td align="center" width="25%"><b>ops</b><br><sub>docker · postgres · ci</sub></td>
+    <td align="center" width="25%"><b>backend</b><br><sub>django&nbsp;·&nbsp;drf&nbsp;·&nbsp;celery</sub></td>
+    <td align="center" width="25%"><b>security</b><br><sub>hardening&nbsp;·&nbsp;2fa&nbsp;·&nbsp;audits</sub></td>
+    <td align="center" width="25%"><b>frontend</b><br><sub>react&nbsp;·&nbsp;typescript</sub></td>
+    <td align="center" width="25%"><b>ops</b><br><sub>docker&nbsp;·&nbsp;postgres&nbsp;·&nbsp;ci</sub></td>
   </tr>
 </table>
 
