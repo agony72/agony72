@@ -4,12 +4,16 @@
 
 <br>
 
+</div>
+
 ```ini
 [focus]   backend · security · clean, quiet interfaces
 [sec]     hardening · auth & 2fa · csp · rate limiting · self-audits
 [into]    pentesting · ctf · recon · anime · minimal design
 [now]     multi-tenant saas · traceability systems · tooling
 ```
+
+<div align="center">
 
 <sub>── 道具 · stack ──</sub>
 
