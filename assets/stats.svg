@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" role="img" aria-label="stats">
+  <style>
+    text { font-family: ui-monospace,'JetBrains Mono','Cascadia Code',Consolas,monospace; }
+    .aparece { opacity: 0; animation: aparecer .6s ease-out forwards; }
+    @keyframes aparecer { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .aparece { animation: none; opacity: 1; } }
+  </style>
+  <rect x="0.5" y="0.5" width="419" height="179" rx="10" fill="#191724" stroke="#26233a"/>
+  <text x="398" y="162" text-anchor="end" font-size="64" fill="#26233a">統計</text>
+  <text x="24" y="34" font-size="13" fill="#eb6f92">「 stats 」</text>
+  <line x1="24" y1="46" x2="396" y2="46" stroke="#26233a"/>
+  <g class="aparece" style="animation-delay:0.00s"><text x="24" y="74" font-size="12" fill="#6e6a86">▸ contributions</text><text x="190" y="74" font-size="13" fill="#e0def4" font-weight="bold">1092</text><text x="260" y="74" font-size="11" fill="#6e6a86">last 365 days</text></g>
+  <g class="aparece" style="animation-delay:0.08s"><text x="24" y="96" font-size="12" fill="#6e6a86">▸ commits</text><text x="190" y="96" font-size="13" fill="#e0def4" font-weight="bold">336</text><text x="260" y="96" font-size="11" fill="#6e6a86">last 365 days</text></g>
+  <g class="aparece" style="animation-delay:0.16s"><text x="24" y="118" font-size="12" fill="#6e6a86">▸ merged PRs</text><text x="190" y="118" font-size="13" fill="#e0def4" font-weight="bold">49</text><text x="260" y="118" font-size="11" fill="#6e6a86">all time</text></g>
+  <g class="aparece" style="animation-delay:0.24s"><text x="24" y="140" font-size="12" fill="#6e6a86">▸ current streak</text><text x="190" y="140" font-size="13" fill="#e0def4" font-weight="bold">1d</text><text x="260" y="140" font-size="11" fill="#6e6a86">best 8d</text></g>
+  <g class="aparece" style="animation-delay:0.32s"><text x="24" y="162" font-size="12" fill="#6e6a86">▸ repositories</text><text x="190" y="162" font-size="13" fill="#e0def4" font-weight="bold">7</text><text x="260" y="162" font-size="11" fill="#6e6a86">owned</text></g>
+</svg>

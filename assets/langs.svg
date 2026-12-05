@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="180" viewBox="0 0 420 180" role="img" aria-label="languages">
+  <style>
+    text { font-family: ui-monospace,'JetBrains Mono','Cascadia Code',Consolas,monospace; }
+    .aparece { opacity: 0; animation: aparecer .6s ease-out forwards; }
+    @keyframes aparecer { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .aparece { animation: none; opacity: 1; } }
+  </style>
+  <rect x="0.5" y="0.5" width="419" height="179" rx="10" fill="#191724" stroke="#26233a"/>
+  <text x="398" y="162" text-anchor="end" font-size="64" fill="#26233a">言語</text>
+  <text x="24" y="34" font-size="13" fill="#eb6f92">「 languages 」</text>
+  <line x1="24" y1="46" x2="396" y2="46" stroke="#26233a"/>
+  <clipPath id="barra"><rect x="24" y="62" width="372" height="8" rx="4"/></clipPath><g clip-path="url(#barra)">
+  <rect x="24.0" y="62" width="235.2" height="8" fill="#eb6f92"/>
+  <rect x="259.2" y="62" width="85.4" height="8" fill="#f6c177"/>
+  <rect x="344.6" y="62" width="25.6" height="8" fill="#c4a7e7"/>
+  <rect x="370.2" y="62" width="16.3" height="8" fill="#9ccfd8"/>
+  <rect x="386.5" y="62" width="5.3" height="8" fill="#31748f"/>
+  <rect x="391.8" y="62" width="3.0" height="8" fill="#ebbcba"/>
+  </g>
+  <g class="aparece" style="animation-delay:0.00s"><circle cx="29" cy="96" r="4" fill="#eb6f92"/><text x="40" y="100" font-size="12" fill="#e0def4">Python</text><text x="184" y="100" text-anchor="end" font-size="11" fill="#6e6a86">63.2%</text></g>
+  <g class="aparece" style="animation-delay:0.08s"><circle cx="219" cy="96" r="4" fill="#f6c177"/><text x="230" y="100" font-size="12" fill="#e0def4">HTML</text><text x="374" y="100" text-anchor="end" font-size="11" fill="#6e6a86">23.0%</text></g>
+  <g class="aparece" style="animation-delay:0.16s"><circle cx="29" cy="120" r="4" fill="#c4a7e7"/><text x="40" y="124" font-size="12" fill="#e0def4">CSS</text><text x="184" y="124" text-anchor="end" font-size="11" fill="#6e6a86">6.9%</text></g>
+  <g class="aparece" style="animation-delay:0.24s"><circle cx="219" cy="120" r="4" fill="#9ccfd8"/><text x="230" y="124" font-size="12" fill="#e0def4">TypeScript</text><text x="374" y="124" text-anchor="end" font-size="11" fill="#6e6a86">4.4%</text></g>
+  <g class="aparece" style="animation-delay:0.32s"><circle cx="29" cy="144" r="4" fill="#31748f"/><text x="40" y="148" font-size="12" fill="#e0def4">JavaScript</text><text x="184" y="148" text-anchor="end" font-size="11" fill="#6e6a86">1.4%</text></g>
+  <g class="aparece" style="animation-delay:0.40s"><circle cx="219" cy="144" r="4" fill="#ebbcba"/><text x="230" y="148" font-size="12" fill="#e0def4">Shell</text><text x="374" y="148" text-anchor="end" font-size="11" fill="#6e6a86">0.8%</text></g>
+</svg>
