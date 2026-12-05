@@ -8,7 +8,7 @@
 
 <br><br>
 
-<table>
+<table width="100%">
   <tr>
     <td align="center" width="25%"><b>backend</b><br><sub>django · drf · celery</sub></td>
     <td align="center" width="25%"><b>security</b><br><sub>hardening · 2fa · audits</sub></td>
