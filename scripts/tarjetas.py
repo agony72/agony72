@@ -85,7 +85,7 @@ def rachas(semanas):
     return en_curso, mas_larga
 
 
-def marco(ancho, alto, titulo, kanji, contenido):
+def marco(ancho, alto, titulo, contenido):
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{escape(titulo)}">
   <style>
     text {{ font-family: {FUENTE}; }}
@@ -94,8 +94,7 @@ def marco(ancho, alto, titulo, kanji, contenido):
     @media (prefers-reduced-motion: reduce) {{ .aparece {{ animation: none; opacity: 1; }} }}
   </style>
   <rect x="0.5" y="0.5" width="{ancho - 1}" height="{alto - 1}" rx="10" fill="{FONDO}" stroke="{BORDE}"/>
-  <text x="{ancho - 22}" y="{alto - 18}" text-anchor="end" font-size="64" fill="{BORDE}">{kanji}</text>
-  <text x="24" y="34" font-size="13" fill="{ROSA}">「 {escape(titulo)} 」</text>
+  <text x="24" y="34" font-size="13" fill="{TENUE}">~/<tspan fill="{ROSA}">{escape(titulo)}</tspan></text>
   <line x1="24" y1="46" x2="{ancho - 24}" y2="46" stroke="{BORDE}"/>
 {contenido}
 </svg>
@@ -122,7 +121,7 @@ def tarjeta_estadisticas(usuario):
             f'<text x="190" y="{y}" font-size="13" fill="{TEXTO}" font-weight="bold">{valor}</text>'
             f'<text x="260" y="{y}" font-size="11" fill="{TENUE}">{nota}</text></g>'
         )
-    return marco(420, 180, "stats", "統計", "\n".join(lineas))
+    return marco(420, 180, "stats", "\n".join(lineas))
 
 
 def tarjeta_lenguajes(usuarios_paginas):
@@ -158,7 +157,7 @@ def tarjeta_lenguajes(usuarios_paginas):
             f'<text x="{cx + 16}" y="{cy}" font-size="12" fill="{TEXTO}">{escape(nombre)}</text>'
             f'<text x="{cx + 160}" y="{cy}" text-anchor="end" font-size="11" fill="{TENUE}">{100 * tamano / total:.1f}%</text></g>'
         )
-    return marco(420, 180, "languages", "言語", "\n".join(piezas))
+    return marco(420, 180, "langs", "\n".join(piezas))
 
 
 def main():
