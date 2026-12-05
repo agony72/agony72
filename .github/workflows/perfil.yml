@@ -1,0 +1,60 @@
+name: perfil
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/perfil.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perfil
+  cancel-in-progress: true
+
+jobs:
+  tarjetas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar tarjetas de stats y lenguajes
+        env:
+          # Token de solo lectura que ve los repos privados; sin él, las tarjetas no se tocan.
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::Falta el secreto METRICS_TOKEN; se mantienen las tarjetas actuales."
+            exit 0
+          fi
+          python3 scripts/tarjetas.py
+
+      - name: Commitear si cambiaron
+        run: |
+          git config user.name "agony72"
+          git config user.email "232993012+agony72@users.noreply.github.com"
+          git add assets/stats.svg assets/langs.svg
+          git diff --cached --quiet || git commit -m "chore(perfil): actualiza tarjetas de actividad"
+          git push
+
+  serpiente:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?palette=github-light&color_snake=#eb6f92&color_dots=#ebedf0,#f7d6df,#f2a7bc,#eb6f92,#b4637a
+            dist/snake-dark.svg?palette=github-dark&color_snake=#f6c177&color_dots=#1f1d2e,#3b2a3d,#6e3a55,#b04a72,#eb6f92
+
+      - name: Publicar en la rama output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: "chore(perfil): actualiza la serpiente de contribuciones"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
