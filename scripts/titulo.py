@@ -6,6 +6,11 @@ from fontTools.ttLib import TTFont
 
 FUENTE = "C:/Windows/Fonts/OLDENGL.TTF"
 X, BASE, TAMANO = 58, 178, 158
+# Por tema: degradado del pétalo (arriba, medio, abajo), filamento y antera (sombra, luz).
+TONOS = {
+    "oscuro": ("#ffe9e5", "#f34c4e", "#a01c29", "#e79a98", "#a8773a", "#f3d08a"),
+    "claro": ("#d8323a", "#b5141f", "#6d0711", "#b9545a", "#8f6216", "#c99a4e"),
+}
 
 # Curvas de los estambres, en las mismas unidades del lienzo: (trazo, punta, giro de la antera).
 ESTAMBRES = [
@@ -18,7 +23,8 @@ ESTAMBRES = [
 ]
 
 
-def titulo():
+def titulo(tema, dx=0, dy=0, escala_total=1.0):
+    alto, centro, bajo, filamento, sombra, claro = TONOS[tema]
     fuente = TTFont(FUENTE)
     glifos, mapa = fuente.getGlyphSet(), fuente.getBestCmap()
     escala, x, ruta = TAMANO / fuente["head"].unitsPerEm, X, ""
@@ -30,9 +36,11 @@ def titulo():
         x += glifo.width * escala
     hilos = "".join(trazo for trazo, punta, giro in ESTAMBRES)
     anteras = "".join(
-        f'<g transform="translate({px} {py}) rotate({giro})"><ellipse rx="6.4" ry="2.7" fill="#a8641a"/>'
-        f'<ellipse cy="-.7" rx="5.8" ry="1.7" fill="#f6c25e"/></g>' for trazo, (px, py), giro in ESTAMBRES)
-    return f"""<defs><linearGradient id="petalo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4d"/><stop offset=".38" stop-color="#ee1c25"/><stop offset="1" stop-color="#9c0b1c"/></linearGradient></defs>
-<path d="{hilos}" fill="none" stroke="#e4505a" stroke-width="1.6" stroke-linecap="round"/>
-<path d="{ruta}" fill="url(#petalo)" stroke="#ff9a8c" stroke-width=".9" stroke-opacity=".75"/>
-{anteras}"""
+        f'<g transform="translate({px} {py}) rotate({giro})"><ellipse rx="6.4" ry="2.7" fill="{sombra}"/>'
+        f'<ellipse cy="-.7" rx="5.8" ry="1.7" fill="{claro}"/></g>' for trazo, (px, py), giro in ESTAMBRES)
+    return f"""<defs><linearGradient id="petalo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{alto}"/><stop offset=".42" stop-color="{centro}"/><stop offset="1" stop-color="{bajo}"/></linearGradient></defs>
+<g transform="translate({dx} {dy}) scale({escala_total})">
+<path d="{hilos}" fill="none" stroke="{filamento}" stroke-width="1.4" stroke-linecap="round"/>
+<path d="{ruta}" fill="url(#petalo)"/>
+{anteras}
+</g>"""
