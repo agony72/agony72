@@ -15,7 +15,7 @@ from piezas import ANCHO, RAIZ, Letra, lienzo
 BOOT = RAIZ / "boot"
 FILA, FILAS = 16, ensamblar.SECTOR // 16
 # Medidas del volcado en el SVG: paso de cada cifra, hueco entre octetos, alto de línea y esquina.
-PASO, HUECO, LINEA, X, Y = 9.2, 5.2, 14.2, 58, 16
+PASO, HUECO, LINEA, X, Y = 9.2, 5.2, 14.2, 58, 74  # Y deja aire arriba: GitHub recorta los <br>
 CUERPO = 15
 
 COLORES = {
@@ -143,12 +143,12 @@ def cuenta(letra, x, y, color):
 
 def ficha(fuerte, normal, largo, codigo, color):
     x = 500
-    titulo = fuerte.trazo("agony.img", x, 118, 17)
+    titulo = fuerte.trazo("agony.img", x, Y + 102, 17)
     lineas = [("512 bytes. it boots.", 142), (f"{largo} flower", 184), (f"{codigo} code", 204),
               ("  5 jump and signature", 224), ("$ qemu-system-i386 agony.img", 266)]
-    texto = "".join(normal.trazo(linea, x, y, 13.5) for linea, y in lineas)
+    texto = "".join(normal.trazo(linea, x, Y - 16 + y, 13.5) for linea, y in lineas)
     return (f'<path fill="{color["texto"]}" d="{titulo}"/>\n<path fill="{color["tenue"]}" d="{texto}"/>\n'
-            + cuenta(normal, x - 2, 290, color["cuenta"]))
+            + cuenta(normal, x - 2, Y + 274, color["cuenta"]))
 
 
 def main():
