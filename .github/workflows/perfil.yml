@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "agony72"
           git config user.email "232993012+agony72@users.noreply.github.com"
-          git add assets/stats.svg assets/langs.svg
+          git add assets/stats-*.svg assets/langs-*.svg
           git diff --cached --quiet || git commit -m "chore(perfil): actualiza tarjetas de actividad"
           git push
 
@@ -47,8 +47,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?palette=github-light&color_snake=#c98a1b&color_dots=#f1e7e4,#f6b8b2,#ee6a66,#d3131d,#8f0d18
-            dist/snake-dark.svg?palette=github-dark&color_snake=#e2a336&color_dots=#1d1214,#5a0a12,#8f0d18,#c4121e,#ff3a3a
+            dist/snake.svg?palette=github-light&color_snake=#cf222e&color_dots=#ebedf0,#c6ccd2,#9aa2ab,#5f6871,#24292f
+            dist/snake-dark.svg?palette=github-dark&color_snake=#ee3d42&color_dots=#161b22,#30363d,#57606a,#8b949e,#e6edf3
 
       - name: Publicar en la rama output
         uses: crazy-max/ghaction-github-pages@v4
