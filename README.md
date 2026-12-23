@@ -20,13 +20,6 @@
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/projects-oscuro.svg">
-  <img src="assets/projects-claro.svg" width="100%" alt="redacted projects: multi-tenant crm (django, celery, postgres) · encrypted account vault (python, dpapi, gpl fork) · plain text to word reports (python, pyqt6) · reforestation tracker (django, drf, mysql)">
-</picture>
-
-<br><br>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/lirio-oscuro.svg">
   <img src="assets/lirio-claro.svg" align="right" width="290" alt="red spider lily">
 </picture>

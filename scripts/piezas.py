@@ -1,4 +1,4 @@
-"""Dibuja las piezas fijas del perfil: tecnologías con el nombre apilado, las cuatro áreas y los proyectos tachados.
+"""Dibuja las piezas fijas del perfil: tecnologías con el nombre apilado letra por letra y las cuatro áreas.
 
 Solo grises de GitHub, en versión oscura y clara. Se ejecuta a mano y necesita fonttools y Cascadia Mono (OFL);
 los logos de iconos.json son de Simple Icons (CC0) y el de PowerShell está dibujado aquí:
@@ -22,8 +22,8 @@ ANCHO = 850
 AIRE = 30  # margen inferior dentro del SVG: GitHub recorta los saltos de línea del README
 
 TEMAS = {
-    "oscuro": {"texto": "#e6edf3", "tenue": "#8b949e", "tacha": "#30363d"},
-    "claro": {"texto": "#1f2328", "tenue": "#59636e", "tacha": "#1f2328"},
+    "oscuro": {"texto": "#e6edf3", "tenue": "#8b949e"},
+    "claro": {"texto": "#1f2328", "tenue": "#59636e"},
 }
 TECNOLOGIAS = ["python", "django", "typescript", "react", "postgres", "redis", "docker", "tailwind", "vite",
                "linux", "bash", "powershell", "git"]
@@ -32,13 +32,6 @@ AREAS = [
     ("security", "hardening · 2fa · audits"),
     ("frontend", "react · typescript"),
     ("ops", "docker · postgres · ci"),
-]
-# Repos privados sin nombre. El largo de cada tachadura es inventado: no delata cuántas letras tapa.
-PROYECTOS = [
-    (148, "multi-tenant crm", "django · celery · postgres"),
-    (96, "encrypted account vault", "python · dpapi · gpl fork"),
-    (124, "plain text to word reports", "python · pyqt6"),
-    (170, "reforestation tracker", "django · drf · mysql"),
 ]
 POWERSHELL = ("M6.2 3.2h16.1c.9 0 1.5.8 1.3 1.7l-3.2 14.2c-.2 1-1.1 1.7-2.1 1.7H1.7c-.9 0-1.5-.8-1.3-1.7"
               "L3.6 4.9c.2-1 1.5-1.7 2.6-1.7zM8 6.3l-1.3 1.5 4.7 4.2-6.3 4.5 1.1 1.6 8-5.8v-1.2zM12.3 16v1.9h5.6V16z")
@@ -95,22 +88,10 @@ def areas(fuerte, normal, tema):
                   f'<path fill="{tema["texto"]}" d="{nombres}"/>\n<path fill="{tema["tenue"]}" d="{detalles}"/>')
 
 
-def proyectos(normal, tema):
-    paso, renglon = ANCHO / len(AREAS), 31
-    lineas = [(14 + i * renglon, *proyecto) for i, proyecto in enumerate(PROYECTOS)]
-    tachas = "".join(f'<rect x="12" y="{y - 12}" width="{ancho}" height="16"/>' for y, ancho, que, con in lineas)
-    detalles = "".join(normal.trazo(que, 12 + paso, y, 14) for y, ancho, que, con in lineas)
-    medios = "".join(normal.trazo(con, 12 + 3 * paso, y, 12.5) for y, ancho, que, con in lineas)
-    return lienzo(lineas[-1][0] + 8 + AIRE, "redacted projects: " + "; ".join(f"{que}, {con}" for a, que, con in PROYECTOS),
-                  f'<g fill="{tema["tacha"]}">{tachas}</g>\n<path fill="{tema["texto"]}" d="{detalles}"/>\n'
-                  f'<path fill="{tema["tenue"]}" d="{medios}"/>')
-
-
 if __name__ == "__main__":
     fuerte, normal = Letra(600), Letra(400)
     for nombre, tema in TEMAS.items():
-        for archivo, dibujo in (("stack", tecnologias(normal, tema)), ("areas", areas(fuerte, normal, tema)),
-                                ("projects", proyectos(normal, tema))):
+        for archivo, dibujo in (("stack", tecnologias(normal, tema)), ("areas", areas(fuerte, normal, tema))):
             destino = RAIZ / "assets" / f"{archivo}-{nombre}.svg"
             destino.write_text(dibujo, encoding="utf-8", newline="\n")
             print(destino.name, f"{destino.stat().st_size / 1024:.0f} KB")
