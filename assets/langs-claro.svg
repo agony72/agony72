@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="172" viewBox="0 0 540 172" role="img" aria-label="languages">
+  <style>text { font: 14px ui-monospace,'JetBrains Mono','Cascadia Code',Consolas,monospace; fill: #59636e; } .v { fill: #1f2328; }</style>
+  <text x="12" y="20">Python</text><text class="v" x="182" y="20">65.8%</text><path d="M252 15.5H492.0" stroke="#818b98" stroke-width="3" stroke-linecap="round"/>
+  <text x="12" y="48">HTML</text><text class="v" x="182" y="48">16.8%</text><path d="M252 43.5H313.2" stroke="#818b98" stroke-width="3" stroke-linecap="round"/>
+  <text x="12" y="76">CSS</text><text class="v" x="182" y="76">6.9%</text><path d="M252 71.5H277.3" stroke="#818b98" stroke-width="3" stroke-linecap="round"/>
+  <text x="12" y="104">Jupyter Notebook</text><text class="v" x="182" y="104">6.2%</text><path d="M252 99.5H274.7" stroke="#818b98" stroke-width="3" stroke-linecap="round"/>
+  <text x="12" y="132">TypeScript</text><text class="v" x="182" y="132">2.6%</text><path d="M252 127.5H261.3" stroke="#818b98" stroke-width="3" stroke-linecap="round"/>
+  <text x="12" y="160">JavaScript</text><text class="v" x="182" y="160">0.8%</text><path d="M252 155.5H254.9" stroke="#818b98" stroke-width="3" stroke-linecap="round"/>
+</svg>

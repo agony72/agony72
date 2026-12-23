@@ -1,29 +1,48 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-oscuro.svg">
+  <img src="assets/header-claro.svg" width="100%" alt="agony">
+</picture>
 
-<img src="assets/header.svg" width="100%" alt="agony">
+<br>
 
-<br><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-oscuro.svg">
+  <img src="assets/stack-claro.svg" width="100%" alt="python, django, typescript, react, postgres, redis, docker, tailwind, vite, linux, bash, powershell, git">
+</picture>
 
-<img src="assets/stack.svg" width="100%" alt="python, django, typescript, react, postgres, redis, docker, tailwind, vite, linux, bash, powershell, git">
+<br>
 
-<br><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/areas-oscuro.svg">
+  <img src="assets/areas-claro.svg" width="100%" alt="backend: django, drf, celery · security: hardening, 2fa, audits · frontend: react, typescript · ops: docker, postgres, ci">
+</picture>
 
-<img src="assets/areas.svg" width="100%" alt="backend: django, drf, celery · security: hardening, 2fa, audits · frontend: react, typescript · ops: docker, postgres, ci">
+<br>
 
-<br><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/lirio-oscuro.svg">
+  <img src="assets/lirio-claro.svg" align="right" width="290" alt="red spider lily">
+</picture>
 
-<img src="assets/stats.svg" width="49%" alt="stats">
-<img src="assets/langs.svg" width="49%" alt="languages">
+<br>
 
-<br><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-oscuro.svg">
+  <img src="assets/stats-claro.svg" width="520" alt="stats">
+</picture>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/langs-oscuro.svg">
+  <img src="assets/langs-claro.svg" width="520" alt="languages">
+</picture>
+
+<br clear="both">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agony72/agony72/output/snake-dark.svg">
   <img src="https://raw.githubusercontent.com/agony72/agony72/output/snake.svg" width="100%" alt="contribution snake">
 </picture>
 
-<br>
-
-<img src="assets/fin.svg" width="40" alt="eof">
-
-</div>
+<div align="center"><sub>[ eof ]</sub></div>

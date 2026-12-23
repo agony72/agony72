@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="144" viewBox="0 0 540 144" role="img" aria-label="stats">
+  <style>text { font: 14px ui-monospace,'JetBrains Mono','Cascadia Code',Consolas,monospace; fill: #8b949e; } .v { fill: #e6edf3; }</style>
+  <text x="12" y="20">contributions</text><text class="v" x="182" y="20">2242</text><text x="252" y="20">last 365 days</text>
+  <text x="12" y="48">commits</text><text class="v" x="182" y="48">1136</text><text x="252" y="48">last 365 days</text>
+  <text x="12" y="76">merged PRs</text><text class="v" x="182" y="76">95</text><text x="252" y="76">all time</text>
+  <text x="12" y="104">current streak</text><text class="v" x="182" y="104">12d</text><text x="252" y="104">best 12d</text>
+  <text x="12" y="132">repositories</text><text class="v" x="182" y="132">9</text><text x="252" y="132">owned</text>
+</svg>
