@@ -1,46 +1,56 @@
-"""El título «agony»: letra gótica teñida como los pétalos, con estambres que nacen de sus remates."""
+"""El título «agony» como un cuerpo más de la escena: letra gótica tallada en bisel, en el mismo espacio de los lirios.
 
-from fontTools.pens.svgPathPen import SVGPathPen
-from fontTools.pens.transformPen import TransformPen
-from fontTools.ttLib import TTFont
+Al compartir búfer de profundidad y rejilla de cifras con las flores, los pétalos y estambres de adelante la tapan,
+los de atrás quedan detrás de ella y recibe la misma luz.
+"""
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+from lirios import LETRA, LUZ
 
 FUENTE = "C:/Windows/Fonts/OLDENGL.TTF"
-X, BASE, TAMANO = 58, 178, 158
-# Por tema: degradado del pétalo (arriba, medio, abajo), filamento y antera (sombra, luz).
-TONOS = {
-    "oscuro": ("#ffe9e5", "#f34c4e", "#a01c29", "#e79a98", "#a8773a", "#f3d08a"),
-    "claro": ("#d8323a", "#b5141f", "#6d0711", "#b9545a", "#8f6216", "#c99a4e"),
-}
-
-# Curvas de los estambres, en las mismas unidades del lienzo: (trazo, punta, giro de la antera).
-ESTAMBRES = [
-    ("M417 112C440 98 452 76 454 44", (454, 41), 8),
-    ("M417 112C434 92 437 68 430 34", (429, 31), -24),
-    ("M417 112C424 88 418 62 402 42", (400, 39), -44),
-    ("M142 199C104 216 58 206 38 172", (37, 169), -20),
-    ("M142 199C108 224 50 224 22 190", (20, 187), -38),
-    ("M369 195C350 222 306 230 256 220", (252, 219), 80),
-]
+FINO = 4      # subpíxeles por unidad del lienzo al tallar la letra
+GRUESO = 1.8  # engorde del trazo: los perfiles finos de la gótica no llegan a una cifra de ancho
 
 
-def titulo(tema, dx=0, dy=0, escala_total=1.0):
-    alto, centro, bajo, filamento, sombra, claro = TONOS[tema]
-    fuente = TTFont(FUENTE)
-    glifos, mapa = fuente.getGlyphSet(), fuente.getBestCmap()
-    escala, x, ruta = TAMANO / fuente["head"].unitsPerEm, X, ""
-    for letra in "agony":
-        glifo = glifos[mapa[ord(letra)]]
-        pluma = SVGPathPen(glifos, ntos=lambda v: f"{v:.1f}".removesuffix(".0"))
-        glifo.draw(TransformPen(pluma, (escala, 0, 0, -escala, x, BASE)))
-        ruta += pluma.getCommands()
-        x += glifo.width * escala
-    hilos = "".join(trazo for trazo, punta, giro in ESTAMBRES)
-    anteras = "".join(
-        f'<g transform="translate({px} {py}) rotate({giro})"><ellipse rx="6.4" ry="2.7" fill="{sombra}"/>'
-        f'<ellipse cy="-.7" rx="5.8" ry="1.7" fill="{claro}"/></g>' for trazo, (px, py), giro in ESTAMBRES)
-    return f"""<defs><linearGradient id="petalo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{alto}"/><stop offset=".42" stop-color="{centro}"/><stop offset="1" stop-color="{bajo}"/></linearGradient></defs>
-<g transform="translate({dx} {dy}) scale({escala_total})">
-<path d="{hilos}" fill="none" stroke="{filamento}" stroke-width="1.4" stroke-linecap="round"/>
-<path d="{ruta}" fill="url(#petalo)"/>
-{anteras}
-</g>"""
+class Titulo:
+    """`x`, `base` y `cuerpo` van en unidades del lienzo; `aire` separa las letras y `z` las ubica entre las flores."""
+
+    densidad = 1.0
+
+    def __init__(self, texto, x, base, cuerpo, aire, z, ancho, alto, escala):
+        fuente = ImageFont.truetype(FUENTE, cuerpo * FINO)
+        lienzo = Image.new("L", (ancho * FINO, alto * FINO), 0)
+        pluma, cursor = ImageDraw.Draw(lienzo), x * FINO
+        for letra in texto:
+            pluma.text((cursor, base * FINO), letra, 255, fuente, anchor="ls", stroke_width=round(GRUESO * FINO))
+            cursor += fuente.getlength(letra) + aire * FINO
+        self.fin = cursor / FINO
+        mascara = np.asarray(lienzo)
+        tono = self.tallar(mascara, base, cuerpo)
+
+        tamano = (round(ancho * escala[0]), round(alto * escala[1]))
+        cubre = cv2.resize((mascara > 127).astype(np.float32), tamano, interpolation=cv2.INTER_AREA)
+        tono = cv2.resize(tono * (mascara > 127), tamano, interpolation=cv2.INTER_AREA) / np.maximum(cubre, 1e-3)
+        fila, columna = np.nonzero(cubre > .45)
+        self.nube = ((columna + .5) / escala[0], (fila + .5) / escala[1], np.full(len(fila), float(z)),
+                     np.clip(tono[fila, columna], .05, 1), np.full(len(fila), LETRA))
+
+    @staticmethod
+    def tallar(mascara, base, cuerpo):
+        """Bisel a dos aguas: cada trazo sube hasta su eje, con una cara a la luz y la otra en sombra."""
+        lejos = cv2.distanceTransform((mascara > 127).astype(np.uint8), cv2.DIST_L2, 5) / FINO
+        altura = cv2.GaussianBlur(np.minimum(lejos, cuerpo * .045), (0, 0), FINO * 1.1)
+        caida_y, caida_x = np.gradient(altura * FINO)
+        normal = np.stack([-caida_x, caida_y, np.full_like(caida_x, .62)], -1)
+        normal /= np.linalg.norm(normal, axis=-1, keepdims=True)
+        luz = np.clip(normal @ LUZ, 0, 1)
+        filas = np.arange(mascara.shape[0])[:, None] / FINO
+        cielo = np.clip((base + cuerpo * .22 - filas) / (cuerpo * .85), 0, 1)  # más luz arriba, como en los pétalos
+        filo = np.clip(1 - lejos / 1.6, 0, 1)
+        return ((.40 + .62 * luz) * (.46 + .66 * cielo) + .14 * filo).astype(np.float32)
+
+    def puntos(self, t):
+        return self.nube

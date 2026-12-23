@@ -15,7 +15,7 @@ ARRIBA = np.array([0.0, 1.0, 0.0])
 LUZ = np.array([-.42, .58, .70])
 LUZ = LUZ / np.linalg.norm(LUZ)
 
-VACIO, PETALO, REVERSO, FILAMENTO, ANTERA, TALLO = range(6)
+VACIO, PETALO, REVERSO, FILAMENTO, ANTERA, TALLO, LETRA = range(7)
 
 # (giro, altura) en grados de las flores de una umbela: la primera mira de frente.
 FLORES = ((3, 20), (70, 2), (-68, 0), (128, 34), (-126, 36))
@@ -183,7 +183,7 @@ class Escena:
 
         imagen, materiales, plantas = volcar(tono, 0, np.float32), volcar(material, 0, np.uint8), volcar(cual, 0, np.uint8)
         # Sombra de contacto: lo que queda justo detrás de un pétalo se oscurece y así cada uno se recorta.
-        solido = np.isin(materiales, (PETALO, REVERSO, TALLO))
+        solido = np.isin(materiales, (PETALO, REVERSO, TALLO, LETRA))
         fondo = np.where(solido, volcar(z, -1e6, np.float32), -1e6).astype(np.float32)
         fondo = cv2.morphologyEx(fondo, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
         nucleo = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, self.sombra)

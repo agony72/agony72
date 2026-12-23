@@ -20,14 +20,15 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
-from lirios import ANTERA, FILAMENTO, PETALO, REVERSO, TALLO
+from lirios import ANTERA, FILAMENTO, LETRA, PETALO, REVERSO, TALLO
 
 STIX = pathlib.Path(matplotlib.get_data_path()) / "fonts" / "ttf" / "STIXGeneralItalic.ttf"
-SECUENCIA = "2816340597"
+SECUENCIA = "".join(str(n) for n in range(1000, 0, -7))  # 1000, 993, 986...
 CELDA = (5, 6)     # tamaño de la celda en el lienzo
 SX, SY = 4, 5      # subpíxeles del render por celda
 NIVELES = 14
 CHICO, GRANDE = 3.0, 14.0  # cuerpo de letra del nivel más oscuro y del más claro
+FRANJA = 24                # filas por bloque de texto: así la misma zona del cuadro anterior cabe en la ventana de gzip
 RESPIRO = 3                # filas vacías entre cuadros, para que un dígito grande no asome en el vecino
 PRIMER_CODIGO = 0x4E00     # bloque de un solo alfabeto: el navegador trata cada fila como un tramo
 
@@ -39,6 +40,7 @@ RAMPAS = {
         "F": ("#5c2a30", "#a8505a", "#e79a98", "#ffe0da"),
         "A": ("#7a5a30", "#c99a4e", "#f3d08a"),
         "T": ("#3d4a3c", "#6b7d62", "#a9ba9a"),
+        "L": ("#7d1622", "#b8212d", "#e2333b", "#f4575a", "#ff9a92", "#ffe3de"),
     },
     "claro": {
         "P": ("#d9a9ab", "#d47a7e", "#cf4a50", "#c4222c", "#a90f1c", "#860814"),
@@ -46,6 +48,7 @@ RAMPAS = {
         "F": ("#d8b4b4", "#c07478", "#9c3a42", "#7d1a24"),
         "A": ("#d6bd92", "#b98a3e", "#8f6216"),
         "T": ("#bcc6b6", "#8a9a80", "#56684c"),
+        "L": ("#d98a8d", "#cf5a60", "#c2303a", "#a5131f", "#860814", "#5c040c"),
     },
 }
 
@@ -75,7 +78,7 @@ class Conversor:
         self.previo = None
 
     def convertir(self, tono, material, densidad):
-        partes = {m: celdas((material == m).astype(np.float32)) for m in (PETALO, REVERSO, FILAMENTO, ANTERA, TALLO)}
+        partes = {m: celdas((material == m).astype(np.float32)) for m in (PETALO, REVERSO, FILAMENTO, ANTERA, TALLO, LETRA)}
         cuanto = {m: p.sum(-1) for m, p in partes.items()}
         tonos = celdas(tono)
         luz = np.zeros(cuanto[PETALO].shape, np.float32)
@@ -92,6 +95,10 @@ class Conversor:
         tallo = (tonos * partes[TALLO]).sum(-1) / (SX * SY)
         hay = (cuanto[TALLO] > 2) & (cuanto[TALLO] > cuerpo)
         luz[hay], clase[hay] = np.clip(tallo * .95, 0, .7)[hay], "T"
+
+        letra = (tonos * partes[LETRA]).sum(-1) / (SX * SY)
+        hay = (cuanto[LETRA] > 5) & (cuanto[LETRA] >= cuerpo)
+        luz[hay], clase[hay] = np.clip(.10 + letra * .92, 0, 1)[hay], "L"
 
         hilo = (tonos * partes[FILAMENTO]).sum(-1) / 4.2
         hay = (cuanto[FILAMENTO] >= 1) & (cuanto[FILAMENTO] + 2 * (cuerpo < 3) >= 3)
@@ -114,10 +121,10 @@ class Conversor:
         return self.previo.astype(int), clase
 
 
-def rejilla_a_filas(nivel, clase, codigos, desplazada):
-    """Una fila de texto por línea; cada celda es el código de su (cifra, nivel, material)."""
+def rejilla_a_filas(nivel, clase, codigos, desplazada, desde):
+    """Una franja del cuadro, con una línea por fila; cada celda es el código de su (cifra, nivel, material)."""
     salida = ""
-    for f in range(nivel.shape[0]):
+    for f in range(desde, min(desde + FRANJA, nivel.shape[0])):
         usadas = np.nonzero(clase[f] != " ")[0]
         if not len(usadas):
             continue
@@ -126,10 +133,10 @@ def rejilla_a_filas(nivel, clase, codigos, desplazada):
             if clase[f, c] == " ":
                 texto += " "
             else:
-                clave = (SECUENCIA[(c + f * 3) % 10], int(nivel[f, c]), str(clase[f, c]))
+                clave = (SECUENCIA[(c + f * nivel.shape[1]) % len(SECUENCIA)], int(nivel[f, c]), str(clase[f, c]))
                 texto += chr(PRIMER_CODIGO + codigos.setdefault(clave, len(codigos)))
         salida += f'<tspan x="{usadas[0] * CELDA[0]}" y="{(f + desplazada) * CELDA[1] + 4}">{texto}</tspan>'
-    return f"<text>{salida}</text>"
+    return f"<text>{salida}</text>" if salida else ""
 
 
 def tinta(rampa, nivel):
@@ -186,15 +193,16 @@ def fuente_a_color(codigos, tema):
     return base64.b64encode(salida.getvalue()).decode()
 
 
-def animar(imagenes, segundos, tema, etiqueta, encima=""):
-    """SVG transparente con todos los cuadros; `encima` se dibuja quieto sobre la animación."""
+def animar(imagenes, segundos, tema, etiqueta):
+    """SVG transparente con todos los cuadros en una tira."""
     conversor = Conversor()
     for imagen in imagenes[-6:]:  # calienta la memoria para que el bucle cierre sin salto
         conversor.convertir(*imagen)
-    codigos, tira = {}, ""
+    codigos = {}
     filas, columnas = imagenes[0][0].shape[0] // SY, imagenes[0][0].shape[1] // SX
-    for i, imagen in enumerate(imagenes):
-        tira += rejilla_a_filas(*conversor.convertir(*imagen), codigos, i * (filas + RESPIRO))
+    cuadros = [conversor.convertir(*imagen) for imagen in imagenes]
+    tira = "".join(rejilla_a_filas(*cuadro, codigos, i * (filas + RESPIRO), desde)
+                   for desde in range(0, filas, FRANJA) for i, cuadro in enumerate(cuadros))
     ancho, alto = columnas * CELDA[0], filas * CELDA[1]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{ancho}" height="{alto}" viewBox="0 0 {ancho} {alto}" role="img" aria-label="{etiqueta}">
 <style>
@@ -205,6 +213,5 @@ def animar(imagenes, segundos, tema, etiqueta, encima=""):
 @media (prefers-reduced-motion:reduce){{.tira{{animation:none}}}}
 </style>
 <g class="tira">{tira}</g>
-{encima}
 </svg>
 """
