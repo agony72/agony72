@@ -39,22 +39,3 @@ jobs:
           git add assets/stats-*.svg assets/langs-*.svg
           git diff --cached --quiet || git commit -m "chore(perfil): actualiza tarjetas de actividad"
           git push
-
-  serpiente:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg?palette=github-light&color_snake=#cf222e&color_dots=#ebedf0,#c6ccd2,#9aa2ab,#5f6871,#24292f
-            dist/snake-dark.svg?palette=github-dark&color_snake=#ee3d42&color_dots=#161b22,#30363d,#57606a,#8b949e,#e6edf3
-
-      - name: Publicar en la rama output
-        uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-          commit_message: "chore(perfil): actualiza la serpiente de contribuciones"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

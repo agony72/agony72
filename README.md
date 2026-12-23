@@ -40,9 +40,6 @@
 
 <br clear="both">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/agony72/agony72/output/snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/agony72/agony72/output/snake.svg" width="100%" alt="contribution snake">
-</picture>
+<br>
 
 <div align="center"><sub>[ eof ]</sub></div>
