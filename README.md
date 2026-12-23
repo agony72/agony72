@@ -20,6 +20,13 @@
 <br><br>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/projects-oscuro.svg">
+  <img src="assets/projects-claro.svg" width="100%" alt="redacted projects: multi-tenant crm (django, celery, postgres) · encrypted account vault (python, dpapi, gpl fork) · plain text to word reports (python, pyqt6) · reforestation tracker (django, drf, mysql)">
+</picture>
+
+<br><br>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/lirio-oscuro.svg">
   <img src="assets/lirio-claro.svg" align="right" width="290" alt="red spider lily">
 </picture>
@@ -39,6 +46,15 @@
 </picture>
 
 <br clear="both">
+
+<br>
+
+<a href="boot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sector-oscuro.svg">
+  <img src="assets/sector-claro.svg" width="100%" alt="hex dump of agony.img, a 512-byte boot sector whose bytes draw a red spider lily; it boots and counts 1000, 993, 986...">
+</picture>
+</a>
 
 <br>
 
