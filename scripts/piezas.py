@@ -19,6 +19,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 FUENTE = sys.argv[1] if len(sys.argv) > 1 else "C:/Windows/Fonts/CascadiaMono.ttf"
 ANCHO = 850
+AIRE = 30  # margen inferior dentro del SVG: GitHub recorta los saltos de línea del README
 
 TEMAS = {
     "oscuro": {"texto": "#e6edf3", "tenue": "#8b949e"},
@@ -74,7 +75,7 @@ def tecnologias(letra, tema):
         logos += f'<path transform="translate({x - 12:.1f} 4)" d="{iconos[nombre]}"/>'
         for fila, caracter in enumerate(nombre):
             nombres += letra.trazo(caracter, x, 52 + fila * renglon, 14.5, centrar=True)
-    alto = round(52 + (max(map(len, TECNOLOGIAS)) - 1) * renglon + 8)
+    alto = round(52 + (max(map(len, TECNOLOGIAS)) - 1) * renglon + 8 + AIRE)
     return lienzo(alto, ", ".join(TECNOLOGIAS),
                   f'<g fill="{tema["tenue"]}">{logos}</g>\n<path fill="{tema["texto"]}" d="{nombres}"/>')
 
@@ -83,7 +84,7 @@ def areas(fuerte, normal, tema):
     paso = ANCHO / len(AREAS)
     nombres = "".join(fuerte.trazo(nombre, 12 + i * paso, 18, 15) for i, (nombre, detalle) in enumerate(AREAS))
     detalles = "".join(normal.trazo(detalle, 12 + i * paso, 40, 12.5) for i, (nombre, detalle) in enumerate(AREAS))
-    return lienzo(48, "; ".join(f"{nombre}: {detalle}" for nombre, detalle in AREAS),
+    return lienzo(48 + AIRE, "; ".join(f"{nombre}: {detalle}" for nombre, detalle in AREAS),
                   f'<path fill="{tema["texto"]}" d="{nombres}"/>\n<path fill="{tema["tenue"]}" d="{detalles}"/>')
 
 
