@@ -1,6 +1,6 @@
 """Genera los lirios animados del perfil: la cabecera con el título y el lirio solo junto a las estadísticas.
 
-Cada uno sale transparente en versión oscura y clara. Se ejecuta a mano y tarda cerca de un minuto; necesita
+Cada uno sale transparente en dos versiones: cifras para el modo oscuro y tinta de manga para el claro. Se ejecuta a mano y tarda cerca de un minuto; necesita
 numpy, opencv, pillow, matplotlib (por la fuente STIX), fonttools y brotli:
 
     python scripts/cabecera.py
@@ -12,10 +12,12 @@ from functools import lru_cache
 
 import digitos
 import lirios
+import trama
 from titulo import Titulo
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CUADROS, SEGUNDOS = 80, 7
+ESTILOS = {"oscuro": digitos, "claro": trama}
 
 # Cada planta: semilla, x, y, radio, pie del tallo, profundidad, estambres por flor, brisa, densidad y comba.
 # La densidad va de 1 (llena) a casi 0 (apenas polvo de cifras).
@@ -37,9 +39,10 @@ TITULO = ("agony", 24, 300, 282, -5, 40)
 
 
 @lru_cache
-def escena(nombre):
+def escena(nombre, tema):
     ancho, alto, campo = ESCENAS[nombre]
-    escala = (digitos.SX / digitos.CELDA[0], digitos.SY / digitos.CELDA[1])
+    estilo = ESTILOS[tema]
+    escala = (estilo.SX / estilo.CELDA[0], estilo.SY / estilo.CELDA[1])
     cuerpos = [lirios.Planta(*datos) for datos in campo]
     if nombre == "header":
         cuerpos.append(Titulo(*TITULO, ancho, alto, escala))
@@ -47,23 +50,19 @@ def escena(nombre):
 
 
 def dibujar(pedido):
-    nombre, indice = pedido
-    return escena(nombre).cuadro(indice / CUADROS)
-
-
-def renderizar(nombre):
-    with ProcessPoolExecutor(8) as grupo:
-        return list(grupo.map(dibujar, [(nombre, i) for i in range(CUADROS)], chunksize=5))
+    nombre, tema, indice = pedido
+    return escena(nombre, tema).cuadro(indice / CUADROS)
 
 
 def main():
-    for nombre in ESCENAS:
-        imagenes = renderizar(nombre)
-        for tema in digitos.RAMPAS:
-            etiqueta = "agony" if nombre == "header" else "red spider lily"
-            destino = RAIZ / "assets" / f"{nombre}-{tema}.svg"
-            destino.write_text(digitos.animar(imagenes, SEGUNDOS, tema, etiqueta), encoding="utf-8", newline="\n")
-            print(destino.name, f"{destino.stat().st_size / 1024:.0f} KB")
+    with ProcessPoolExecutor(8) as grupo:
+        for nombre in ESCENAS:
+            for tema, estilo in ESTILOS.items():
+                imagenes = list(grupo.map(dibujar, [(nombre, tema, i) for i in range(CUADROS)], chunksize=5))
+                etiqueta = "agony" if nombre == "header" else "red spider lily"
+                destino = RAIZ / "assets" / f"{nombre}-{tema}.svg"
+                destino.write_text(estilo.animar(imagenes, SEGUNDOS, etiqueta), encoding="utf-8", newline="\n")
+                print(destino.name, f"{destino.stat().st_size / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

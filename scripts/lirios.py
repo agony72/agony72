@@ -189,4 +189,7 @@ class Escena:
         nucleo = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, self.sombra)
         salto = cv2.dilate(fondo, nucleo) - fondo
         imagen = np.where(solido & (salto > 9), imagen * np.clip(1.15 - salto / 22, .16, 1), imagen)
-        return imagen, materiales, np.array([p.densidad for p in self.plantas], np.float32)[plantas]
+        # Contorno: lo que un cuerpo tapa justo a su lado, más el borde de cada cuerpo contra el vacío.
+        orilla = cv2.erode(solido.astype(np.uint8), np.ones((3, 3), np.uint8)) == 0
+        contorno = solido & (orilla | (cv2.dilate(fondo, np.ones((3, 3), np.uint8)) - fondo > 5))
+        return imagen, materiales, np.array([p.densidad for p in self.plantas], np.float32)[plantas], contorno
