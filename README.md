@@ -3,21 +3,21 @@
   <img src="assets/header-claro.svg" width="100%" alt="agony">
 </picture>
 
-<br>
+<br><br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-oscuro.svg">
   <img src="assets/stack-claro.svg" width="100%" alt="python, django, typescript, react, postgres, redis, docker, tailwind, vite, linux, bash, powershell, git">
 </picture>
 
-<br>
+<br><br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/areas-oscuro.svg">
   <img src="assets/areas-claro.svg" width="100%" alt="backend: django, drf, celery · security: hardening, 2fa, audits · frontend: react, typescript · ops: docker, postgres, ci">
 </picture>
 
-<br>
+<br><br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/lirio-oscuro.svg">
