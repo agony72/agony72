@@ -45,7 +45,7 @@
 <a href="https://github.com/agony72/agony72/tree/main/boot">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sector-oscuro.svg">
-  <img src="assets/sector-claro.svg" width="100%" alt="hex dump of agony.img, a 512-byte boot sector whose bytes draw a red spider lily; it boots and counts 1000, 993, 986...">
+  <img src="assets/sector-claro.svg" width="100%" alt="a red spider lily spinning in 3d, rendered by agony.img, a 512-byte boot sector, next to its full hex dump">
 </picture>
 </a>
 

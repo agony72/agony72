@@ -17,7 +17,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-FUENTE = sys.argv[1] if len(sys.argv) > 1 else "C:/Windows/Fonts/CascadiaMono.ttf"
+FUENTE = sys.argv[1] if __name__ == "__main__" and len(sys.argv) > 1 else "C:/Windows/Fonts/CascadiaMono.ttf"
 ANCHO = 850
 AIRE = 30  # margen inferior dentro del SVG: GitHub recorta los saltos de línea del README
 
